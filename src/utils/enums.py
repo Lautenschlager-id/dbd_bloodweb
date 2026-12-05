@@ -90,6 +90,10 @@ class REGION_BLOODWEB(CustomEnum):
 	NAME = 'Bloodweb Nodes'
 	FILENAME = '\\bloodweb.png'
 
+class REGION_BLOODWEB_AUTO_UNLOCK(CustomEnum):
+	NAME = 'Bloodweb Auto Unlock'
+	FILENAME = None
+
 class REGION_LEVEL(CustomEnum):
 	NAME = 'Bloodweb Level'
 	FILENAME = None

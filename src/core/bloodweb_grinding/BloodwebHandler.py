@@ -8,7 +8,15 @@ from time import sleep
 from .ImageMatcher import ImageMatcher
 from config.ConfigLoaderSettings import SETTINGS
 from utils.CoordinateController import CoordinateController
-from utils.enums import GRIND_STRATEGY, REGION_BLOODWEB, REGION_LEVEL, REGION_BULK_SPEND, REGION_BULK_SPEND_ADD_LEVEL, REGION_BULK_SPEND_PAY
+from utils.enums import (
+	GRIND_STRATEGY,
+	REGION_BLOODWEB,
+	REGION_BLOODWEB_AUTO_UNLOCK,
+	REGION_LEVEL,
+	REGION_BULK_SPEND,
+	REGION_BULK_SPEND_ADD_LEVEL,
+	REGION_BULK_SPEND_PAY,
+)
 from utils.functions import create_directory
 from utils.logger import logger
 from utils.ResolutionAdapter import ResolutionAdapter
@@ -102,6 +110,14 @@ class BloodwebHandler:
 			y=206,
 			width=1080,
 			height=1073
+		)
+
+		self.region_bloodweb_auto_unlock = CoordinateController(REGION_BLOODWEB_AUTO_UNLOCK)
+		self.region_bloodweb_auto_unlock.set_action_rectangle(
+			x=875,
+			y=690,
+			width=65,
+			height=40
 		)
 
 		self.region_level = CoordinateController(REGION_LEVEL)
@@ -241,7 +257,7 @@ class BloodwebHandler:
 			, 'Skipping' if skip else 'Moving'
 		)
 
-		(center_x, center_y) = self.region_bloodweb.get_center_as_region()
+		(center_x, center_y) = self.region_bloodweb_auto_unlock.get_center_as_region()
 
 		self._click(center_x, center_y)
 
@@ -355,15 +371,14 @@ class BloodwebHandler:
 		pyautogui.click()
 
 	def _click(self, x, y):
-		pass
-		# # sometimes the bloodweb doesn't handle the click, thus clicking thrice to guarantee
-		# for _ in range(3):
-		# 	pyautogui.mouseDown(x, y)
-		# 	sleep(0.250)
-		# 	pyautogui.mouseUp()
+		# sometimes the bloodweb doesn't handle the click, thus clicking thrice to guarantee
+		for _ in range(3):
+			pyautogui.mouseDown(x, y)
+			sleep(0.250)
+			pyautogui.mouseUp()
 
-		# # unselect anything that might be selected in the bloodweb (popups)
-		# self._raw_click(self.region_bloodweb.x, self.region_bloodweb.y)
+		# unselect anything that might be selected in the bloodweb (popups)
+		self._raw_click(self.region_bloodweb.x, self.region_bloodweb.y)
 
 	def _check_bloodweb_level_metadata(self):
 		if self.get_bloodweb_level_after_x_levels <= 0:
