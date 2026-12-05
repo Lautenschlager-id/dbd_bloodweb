@@ -657,13 +657,13 @@ The content is pulled from the Dead By Daylight's Fandom Wiki.
 				<li><code>-d</code></li>
 			</td>
 			<td>
-                <li><code>--download</code> <code>survivor_name|killer_name</code></li>
+					<li><code>--download</code> <code>survivor_name|killer_name</code></li>
 			</td>
 			<td>
 				<li><code>--download ace visconti</code></li>
-                <li><code>--download the skull merchant</code></li>
-                <li><code>--download skull merchant</code></li>
-            </td>
+					<li><code>--download the skull merchant</code></li>
+					<li><code>--download skull merchant</code></li>
+				</td>
 		</tr>
 	</tbody>
 </table>
