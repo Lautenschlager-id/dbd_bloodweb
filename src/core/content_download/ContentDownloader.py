@@ -154,33 +154,28 @@ class ContentDownloader:
 			)
 
 	def _download_perk(self, icon):
-		logger.supress('image')
-
-		path_resource_icon_base = ImageProcessorPerk(
+		perk_type = (
 			PERK_TYPE.KILLER.value
 			if self.is_killer
 			else PERK_TYPE.SURVIVOR.value
-		).path_resource_icon_base
-
-		icon.save_in_local_path(path_resource_icon_base)
+		)
+		self._download_icon(icon, ImageProcessorPerk, perk_type)
 
 	def _download_addon(self, icon):
+		self._download_icon(icon, ImageProcessorAddon, ADDON_TYPE.KILLER.value)
+
+	def _download_icon(self, icon, processor_cls, resource_type):
 		logger.supress('image')
 
-		content_name = self._sanitize_name()
+		path_resource_icon_base = processor_cls(resource_type).path_resource_icon_base
+		target_path = path_resource_icon_base.joinpath(self._sanitize_name())
 
-		path_resource_icon_base = ImageProcessorAddon(
-			ADDON_TYPE.KILLER.value
-		).path_resource_icon_base
-
-		killer_path = path_resource_icon_base.joinpath(content_name)
-
-		icon.save_in_local_path(killer_path)
+		icon.save_in_local_path(target_path)
 
 	def _sanitize_name(self):
 		content_name = self.content_name.lower()
 
-		if content_name[0:4] == 'the ':
+		if self.is_killer and content_name[0:4] == 'the ':
 			content_name = content_name[4:]
 
 		content_name = content_name.replace(' ', '_')

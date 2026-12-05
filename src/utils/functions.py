@@ -7,16 +7,26 @@ import re
 
 from .enums import RESOURCE_DIRECTORY
 
-def get_all_killer_names():
-	killers = [
-		name.name
-		for name in (
-			RESOURCE_DIRECTORY.RAW_RESOURCE.full_path
-				.joinpath('addon')
-				.joinpath('killer')
-			).glob('*')
+def get_all_character_names(resource_type, target_type):
+	base_path = (
+		RESOURCE_DIRECTORY.RAW_RESOURCE.full_path
+			.joinpath(resource_type)
+			.joinpath(target_type)
+	)
+	if not base_path.exists():
+		return []
+
+	return [
+		entry.name
+		for entry in base_path.iterdir()
+		if entry.is_dir()
 	]
-	return killers
+
+def get_all_killer_names():
+	return get_all_character_names('addon', 'killer')
+
+def get_all_perk_character_names(perk_type):
+	return get_all_character_names('perk', perk_type)
 
 def get_list_value(array, index, default=None):
 	try:

@@ -187,14 +187,14 @@ class ResourceHandler:
 		for index in range(len(preset_list)):
 			preset = preset_list[index]
 
-			pattern = preset.pattern
+			patterns = preset.patterns
 			threshold = preset.threshold
 
 			matched_at_least_once = False
 			for file in ref_files_to_iter:
 				if (
 					ref_identified_files_against_duplicates.get(file) is None
-					and fnmatch(file, pattern)
+					and any(fnmatch(file, pattern) for pattern in patterns)
 				):
 					matched_at_least_once = True
 					ref_identified_files_against_duplicates[file] = True
@@ -212,7 +212,7 @@ class ResourceHandler:
 			if not matched_at_least_once:
 				logger.result(
 					'Pattern \'{}\' did not match any resource file'
-					, pattern
+					, patterns
 				)
 				should_exit = True
 

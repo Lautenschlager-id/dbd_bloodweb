@@ -3,7 +3,7 @@ class FilenamePattern:
 		self.identifier = None
 		self.threshold = None
 
-		self.pattern = None
+		self.patterns = []
 
 		if isinstance(entry, list):
 			self.identifier = entry[0]

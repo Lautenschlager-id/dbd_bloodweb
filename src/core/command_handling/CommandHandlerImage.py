@@ -11,7 +11,11 @@ from utils.enums import (
 	OFFERING_TYPE,
 	PERK_TYPE
 )
-from utils.functions import get_list_value, get_all_killer_names
+from utils.functions import (
+	get_list_value,
+	get_all_killer_names,
+	get_all_perk_character_names,
+)
 from utils.logger import logger
 
 class CommandHandlerImage(CommandHandlerBase):
@@ -79,7 +83,8 @@ class CommandHandlerImage(CommandHandlerBase):
 					'\n\t\t{full_command}'
 					'\n\t\t{full_command} <type>'
 					'\n\t\t{full_command} <type> <target>'
-					'\n\t\t{full_command} <type> <target> <killer_name>'
+					'\n\t\t{full_command} <type> <character_name>'
+					'\n\t\t{full_command} <type> <target> <character_name>'
 			'\n\n'
 				'\t>> Available types:'
 					'\n\t\t{types}'
@@ -89,8 +94,12 @@ class CommandHandlerImage(CommandHandlerBase):
 			'\n\n'
 				'\t>> Usage:'
 					'\n\t\t{full_command} addon killer'
+					'\n\t\t{full_command} addon trapper'
 					'\n\t\t{full_command} addon killer trapper'
+					'\n\t\t{full_command} perk all'
 					'\n\t\t{full_command} perk survivor'
+					'\n\t\t{full_command} perk ace visconti'
+					'\n\t\t{full_command} perk survivor ace_visconti'
 					'\n\t\t{full_command} all'
 		).format(
 			full_command=CommandHandlerImage.get_full_command(),
@@ -125,15 +134,15 @@ class CommandHandlerImage(CommandHandlerBase):
 
 				mapping[arg_enum] = (
 					lambda
-						killer_name=None,
+						character_name=None,
 						arg_enum=arg_enum,
 						param_enum_ls=param_enum_ls,
 						ref_class=ref_class:
 					[
 						(
 							ref_class(param_enum)
-							if killer_name is None
-							else ref_class(param_enum, killer_name=killer_name)
+							if character_name is None
+							else ref_class(param_enum, character_name)
 						).process_all_images()
 						for param_enum in param_enum_ls
 					]
@@ -199,41 +208,102 @@ class CommandHandlerImage(CommandHandlerBase):
 		]:
 			return [arg_type, IMAGE_PROCESSING_PARAMETER_TARGET.all.name, None]
 
-		arg_target = get_list_value(self.args, 1, IMAGE_PROCESSING_PARAMETER_TARGET.all.name)
-		if not IMAGE_PROCESSING_PARAMETER_TARGET.any_matching(arg_target, is_key=True):
+		arg_target_or_name = get_list_value(self.args, 1, IMAGE_PROCESSING_PARAMETER_TARGET.all.name)
+		is_valid_target = IMAGE_PROCESSING_PARAMETER_TARGET.any_matching(arg_target_or_name, is_key=True)
+
+		if is_valid_target:
+			arg_target = arg_target_or_name
+			raw_name_parts = self.args[2:]
+		elif arg_type in [
+			IMAGE_PROCESSING_PARAMETER.addon.name,
+			IMAGE_PROCESSING_PARAMETER.perk.name,
+		]:
+			arg_target = None
+			raw_name_parts = self.args[1:]
+		else:
 			logger.result('Bad parameter:')
 			logger.detail(
 				'No such <target> \'{}\'. '
 				'Type \'{}\' to learn more.'
-				, arg_target
+				, arg_target_or_name
 				, self.__class__.get_short_command()
 			)
 			return
 
-		arg_killer_name = None
-		if (
-			arg_type == IMAGE_PROCESSING_PARAMETER.addon.name
-			and arg_target == IMAGE_PROCESSING_PARAMETER_TARGET.killer.name
-		):
-			arg_killer_name = get_list_value(self.args, 2)
+		raw_character_name = (
+			'_'.join(raw_name_parts).lower().replace(' ', '_')
+			if raw_name_parts
+			else None
+		)
+		if raw_character_name == IMAGE_PROCESSING_PARAMETER_TARGET.all.name:
+			raw_character_name = None
 
-			if arg_killer_name is not None:
-				killers = get_all_killer_names()
-				if arg_killer_name not in killers:
+		arg_character_name = None
+		if arg_type == IMAGE_PROCESSING_PARAMETER.addon.name:
+			if arg_target is None:
+				arg_target = IMAGE_PROCESSING_PARAMETER_TARGET.killer.name
+
+			if arg_target == IMAGE_PROCESSING_PARAMETER_TARGET.killer.name and raw_character_name is not None:
+				if not self._validate_character_name(raw_character_name, get_all_killer_names(), 'killer'):
+					return
+				arg_character_name = raw_character_name
+
+		elif arg_type == IMAGE_PROCESSING_PARAMETER.perk.name:
+			if arg_target is None and raw_character_name is not None:
+				for candidate_target in [
+					IMAGE_PROCESSING_PARAMETER_TARGET.killer.name,
+					IMAGE_PROCESSING_PARAMETER_TARGET.survivor.name,
+				]:
+					if raw_character_name in get_all_perk_character_names(candidate_target):
+						arg_target = candidate_target
+						arg_character_name = raw_character_name
+						break
+
+				if arg_target is None:
 					logger.result('Bad parameter:')
 					logger.detail(
-						'No such <killer_name> \'{}\'.'
-						, arg_killer_name
-					)
-					logger.detail(
-						'Available killers:'
-							'\n\t\t\t{}'
-						, '\n\t\t\t'.join(killers)
-						, breakline=True
+						'No such <target> or <character_name> \'{}\'. '
+						'Type \'{}\' to learn more.'
+						, ' '.join(raw_name_parts)
+						, self.__class__.get_short_command()
 					)
 					return
 
-		return [arg_type, arg_target, arg_killer_name]
+			elif (
+				arg_target in [
+					IMAGE_PROCESSING_PARAMETER_TARGET.killer.name,
+					IMAGE_PROCESSING_PARAMETER_TARGET.survivor.name,
+				]
+				and raw_character_name is not None
+			):
+				if not self._validate_character_name(
+					raw_character_name,
+					get_all_perk_character_names(arg_target),
+					'character',
+				):
+					return
+				arg_character_name = raw_character_name
+
+		return [arg_type, arg_target, arg_character_name]
+
+	def _validate_character_name(self, character_name, valid_names, label):
+		if character_name in valid_names:
+			return True
+
+		logger.result('Bad parameter:')
+		logger.detail(
+			'No such <{}_name> \'{}\'.'
+			, label
+			, character_name
+		)
+		logger.detail(
+			'Available {}s:'
+				'\n\t\t\t{}'
+			, label
+			, '\n\t\t\t'.join(valid_names)
+			, breakline=True
+		)
+		return False
 
 	def run(self):
 		sanitized_arg = super().run()

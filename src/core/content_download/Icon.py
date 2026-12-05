@@ -122,8 +122,8 @@ class Icon:
 		try:
 			if self.is_addon:
 				path = path.joinpath(f'template_{self.rarity}')
-				os.makedirs(path, exist_ok=True)
 
+			os.makedirs(path, exist_ok=True)
 			path = path.joinpath(self.file_name)
 			with open(path, 'wb') as file:
 				for chunk in self.get_image_binary().iter_content(chunk_size=8192):

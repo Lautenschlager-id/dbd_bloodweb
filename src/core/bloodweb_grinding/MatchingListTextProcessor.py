@@ -17,23 +17,23 @@ class MatchingListTextProcessor:
 	}
 
 	RESOURCE_PREFIX = {
-		"addon": "IconAddon_",
-		"item": "IconItems_",
+		"addon": ["IconAddon_", "T_UI_iconAddon_"],
+		"item": ["IconItems_"],
 
-		"offer": "IconFavors_",
-		"offering": "IconFavors_",
+		"offer": ["IconFavors_"],
+		"offering": ["IconFavors_"],
 
-		"perk": "IconPerks_",
+		"perk": ["IconPerks_", "IconsPerks_", "T_UI_iconsPerks_"],
 
-		"map": "maps*IconFavors_",
-		"realm": "maps*IconFavors_",
-		"level": "maps*IconFavors_",
+		"map": ["maps*IconFavors_"],
+		"realm": ["maps*IconFavors_"],
+		"level": ["maps*IconFavors_"],
 
-		"event": "events*IconFavors_",
+		"event": ["events*IconFavors_"],
 
-		"box": "IconBox_",
-		"mystery": "IconBox_",
-		"mystery_box": "IconBox_",
+		"box": ["IconBox_"],
+		"mystery": ["IconBox_"],
+		"mystery_box": ["IconBox_"],
 	}
 
 	FNMATCH_ANY_CHAR = '[!:]'
@@ -44,9 +44,9 @@ class MatchingListTextProcessor:
 	def __init__(self, entry_list):
 		self.entry_list = entry_list
 
-	def get_pattern_from_identifier(self, identifier):
-		# purple item: flashlight -> template_4*IconItems_*flashlight*
-		# item: flashlight -> IconItems_*flashlight*
+	def get_patterns_from_identifier(self, identifier):
+		# purple item: flashlight -> ['*template_4*IconItems_*flashlight*']
+		# perk: hex hive mind -> ['*IconPerks_*hexHiveMind*', '*IconsPerks_*hexHiveMind*', ...]
 
 		valid_identifier = self.RE_ENTRY_TEXT.search(identifier.lower())
 		if not valid_identifier:
@@ -73,7 +73,12 @@ class MatchingListTextProcessor:
 		description = self._replace_special_characters_with_wildcard(
 			set_text_to_camel_case(description)
 		)
-		return f'*{color}*{resource_prefix}*{description}*'
+		prefixes = (
+			resource_prefix
+			if isinstance(resource_prefix, (list, tuple))
+			else [resource_prefix]
+		)
+		return [f'*{color}*{prefix}*{description}*' for prefix in prefixes]
 
 
 	def get_data_from_all_identifiers(self):
@@ -87,7 +92,7 @@ class MatchingListTextProcessor:
 		for entry in self.entry_list:
 			pattern = FilenamePattern(entry)
 
-			pattern.pattern = self.get_pattern_from_identifier(
+			pattern.patterns = self.get_patterns_from_identifier(
 				pattern.identifier
 			)
 
