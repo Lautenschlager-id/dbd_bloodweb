@@ -15,6 +15,7 @@ from utils.functions import (
 	get_list_value,
 	get_all_killer_names,
 	get_all_perk_character_names,
+	sanitize_character_name,
 )
 from utils.logger import logger
 
@@ -230,9 +231,10 @@ class CommandHandlerImage(CommandHandlerBase):
 			)
 			return
 
+		raw_character_input = ' '.join(raw_name_parts) if raw_name_parts else None
 		raw_character_name = (
-			'_'.join(raw_name_parts).lower().replace(' ', '_')
-			if raw_name_parts
+			sanitize_character_name(raw_character_input)
+			if raw_character_input is not None
 			else None
 		)
 		if raw_character_name == IMAGE_PROCESSING_PARAMETER_TARGET.all.name:
@@ -244,9 +246,10 @@ class CommandHandlerImage(CommandHandlerBase):
 				arg_target = IMAGE_PROCESSING_PARAMETER_TARGET.killer.name
 
 			if arg_target == IMAGE_PROCESSING_PARAMETER_TARGET.killer.name and raw_character_name is not None:
-				if not self._validate_character_name(raw_character_name, get_all_killer_names(), 'killer'):
+				killer_name = sanitize_character_name(raw_character_input, strip_the=True)
+				if not self._validate_character_name(killer_name, get_all_killer_names(), 'killer'):
 					return
-				arg_character_name = raw_character_name
+				arg_character_name = killer_name
 
 		elif arg_type == IMAGE_PROCESSING_PARAMETER.perk.name:
 			if arg_target is None and raw_character_name is not None:
@@ -254,9 +257,13 @@ class CommandHandlerImage(CommandHandlerBase):
 					IMAGE_PROCESSING_PARAMETER_TARGET.killer.name,
 					IMAGE_PROCESSING_PARAMETER_TARGET.survivor.name,
 				]:
-					if raw_character_name in get_all_perk_character_names(candidate_target):
+					candidate_name = sanitize_character_name(
+						raw_character_input,
+						strip_the=(candidate_target == IMAGE_PROCESSING_PARAMETER_TARGET.killer.name),
+					)
+					if candidate_name in get_all_perk_character_names(candidate_target):
 						arg_target = candidate_target
-						arg_character_name = raw_character_name
+						arg_character_name = candidate_name
 						break
 
 				if arg_target is None:
@@ -264,7 +271,7 @@ class CommandHandlerImage(CommandHandlerBase):
 					logger.detail(
 						'No such <target> or <character_name> \'{}\'. '
 						'Type \'{}\' to learn more.'
-						, ' '.join(raw_name_parts)
+						, raw_character_input
 						, self.__class__.get_short_command()
 					)
 					return
@@ -276,13 +283,17 @@ class CommandHandlerImage(CommandHandlerBase):
 				]
 				and raw_character_name is not None
 			):
+				candidate_name = sanitize_character_name(
+					raw_character_input,
+					strip_the=(arg_target == IMAGE_PROCESSING_PARAMETER_TARGET.killer.name),
+				)
 				if not self._validate_character_name(
-					raw_character_name,
+					candidate_name,
 					get_all_perk_character_names(arg_target),
 					'character',
 				):
 					return
-				arg_character_name = raw_character_name
+				arg_character_name = candidate_name
 
 		return [arg_type, arg_target, arg_character_name]
 

@@ -7,7 +7,7 @@ from .Icon import Icon
 from core.image_processing.ImageProcessorAddon import ImageProcessorAddon
 from core.image_processing.ImageProcessorPerk import ImageProcessorPerk
 from utils.enums import ADDON_TYPE, ICON_TYPE, PERK_TYPE
-from utils.functions import set_text_to_pascal_case
+from utils.functions import sanitize_character_name, set_text_to_pascal_case
 from utils.logger import logger
 from utils.multithread import multithreaded_execute
 
@@ -173,11 +173,4 @@ class ContentDownloader:
 		icon.save_in_local_path(target_path)
 
 	def _sanitize_name(self):
-		content_name = self.content_name.lower()
-
-		if self.is_killer and content_name[0:4] == 'the ':
-			content_name = content_name[4:]
-
-		content_name = content_name.replace(' ', '_')
-
-		return content_name
+		return sanitize_character_name(self.content_name, strip_the=self.is_killer)

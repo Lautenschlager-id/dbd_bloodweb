@@ -64,6 +64,14 @@ def set_text_to_pascal_case(content, separator=''):
 	words = re.split(r'[^a-z\d]', content.lower())
 	return separator.join(word.capitalize() for word in words if word)
 
+def sanitize_character_name(content, strip_the=False):
+	content_name = set_text_to_pascal_case(content, separator=' ').lower()
+
+	if strip_the and content_name.startswith('the '):
+		content_name = content_name[4:]
+
+	return content_name.replace(' ', '_')
+
 def take_screenshot(region=None, save_path=None):
 	screenshot = pyautogui.screenshot(region=region)
 
