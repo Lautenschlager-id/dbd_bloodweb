@@ -56,7 +56,7 @@ class BloodwebHandler:
 		)
 		cls.strategy_lambda = cls.grind_strategy[SETTINGS.get('grind_strategy')]
 
-		AVERAGE_DISTANCE_WIDTH = ResolutionAdapter.get_width(85)
+		AVERAGE_DISTANCE_WIDTH = ResolutionAdapter.get_width(113)
 		cls.average_distance_between_two_nodes = math.sqrt( 2 * ((AVERAGE_DISTANCE_WIDTH // 2) ** 2) )
 
 		if SETTINGS.get('use_bloodweb_level_controller') is False:
@@ -98,42 +98,42 @@ class BloodwebHandler:
 
 		self.region_bloodweb = CoordinateController(REGION_BLOODWEB)
 		self.region_bloodweb.set_action_rectangle(
-			x=280,
-			y=165,
-			width=810,
-			height=795
+			x=373,
+			y=206,
+			width=1080,
+			height=1073
 		)
 
 		self.region_level = CoordinateController(REGION_LEVEL)
 		self.region_level.set_action_rectangle(
-			x=370,
-			y=70,
-			width=330,
-			height=30
+			x=493,
+			y=93,
+			width=440,
+			height=40
 		)
 		
 		self.region_bulk_spend = CoordinateController(REGION_BULK_SPEND)
 		self.region_bulk_spend.set_action_rectangle(
-			x=1020,
-			y=160,
-			width=75,
-			height=75
+			x=1360,
+			y=213,
+			width=100,
+			height=100
 		)
 
 		self.region_bulk_spend_add_level = CoordinateController(REGION_BULK_SPEND_ADD_LEVEL)
 		self.region_bulk_spend_add_level.set_action_rectangle(
-			x=1125,
-			y=470,
-			width=45,
-			height=45
+			x=1500,
+			y=626,
+			width=60,
+			height=60
 		)
 
 		self.region_bulk_spend_pay = CoordinateController(REGION_BULK_SPEND_PAY)
 		self.region_bulk_spend_pay.set_action_rectangle(
-			x=1400,
-			y=820,
-			width=125,
-			height=35
+			x=1866,
+			y=1093,
+			width=166,
+			height=46
 		)
 
 		self.captured_bloodweb_level = None
@@ -355,14 +355,15 @@ class BloodwebHandler:
 		pyautogui.click()
 
 	def _click(self, x, y):
-		# sometimes the bloodweb doesn't handle the click, thus clicking thrice to guarantee
-		for _ in range(3):
-			pyautogui.mouseDown(x, y)
-			sleep(0.250)
-			pyautogui.mouseUp()
+		pass
+		# # sometimes the bloodweb doesn't handle the click, thus clicking thrice to guarantee
+		# for _ in range(3):
+		# 	pyautogui.mouseDown(x, y)
+		# 	sleep(0.250)
+		# 	pyautogui.mouseUp()
 
-		# unselect anything that might be selected in the bloodweb (popups)
-		self._raw_click(self.region_bloodweb.x, self.region_bloodweb.y)
+		# # unselect anything that might be selected in the bloodweb (popups)
+		# self._raw_click(self.region_bloodweb.x, self.region_bloodweb.y)
 
 	def _check_bloodweb_level_metadata(self):
 		if self.get_bloodweb_level_after_x_levels <= 0:

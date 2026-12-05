@@ -3,7 +3,7 @@ from math import floor
 from config.ConfigLoaderSettings import SETTINGS
 
 class ResolutionAdapter:
-    DEFAULT_SCREEN_WIDTH = 1920
+    DEFAULT_SCREEN_WIDTH = 2560
 
     @staticmethod
     def get_width(number):
