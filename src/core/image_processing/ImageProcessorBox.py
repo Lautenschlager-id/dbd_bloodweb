@@ -20,7 +20,7 @@ class ImageProcessorBox(ImageProcessorBase):
 
 	@property
 	def resource_icon_width(self):
-		return ResolutionAdapter.get_width(93)
+		return ResolutionAdapter.get_width(70)
 
 	def __init__(self):
 		logger.init(

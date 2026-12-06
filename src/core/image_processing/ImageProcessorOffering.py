@@ -23,7 +23,7 @@ class ImageProcessorOffering(ImageProcessorBase):
 
 	@property
 	def resource_icon_width(self):
-		return ResolutionAdapter.get_width(93)
+		return ResolutionAdapter.get_width(72)
 
 	def __init__(self, type):
 		type = str(type)

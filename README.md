@@ -292,7 +292,7 @@ $ pip install -r requirements.txt
 			<td>
 				The client's screen width, to adjust internal dimensions.
 				<ul>
-					<li>Default: 1920px</li>
+					<li>Default: 2560px</li>
 				</ul>
 			</td>
 		</tr>
@@ -555,12 +555,17 @@ If you are not trying to change resolutions, then probably you should not be usi
 			<td>
 				<li><code>--image</code> <code>type</code></li>
                 <li><code>--image</code> <code>type</code> <code>target</code></li>
-                <li><code>--image</code> <code>type</code> <code>target</code> <code>killer_name</code></li>
+                <li><code>--image</code> <code>type</code> <code>target</code> <code>character_name</code></li>
 			</td>
 			<td>
 				<li><code>--image addon killer</code></li>
                 <li><code>--image addon killer trapper</code></li>
                 <li><code>--image perk survivor</code></li>
+                <li><code>--image perk survivor ace visconti</code></li>
+                <li><code>--image perk ace visconti</code></li>
+                <li><code>--image perk killer</code></li>
+                <li><code>--image perk killer trapper</code></li>
+                <li><code>--image perk trapper</code></li>
                 <li><code>--image all</code></li>
             </td>
 		</tr>
@@ -693,8 +698,8 @@ $ cd src
 ```bash
 $ python main.py -d new_survivor_name
 $ python main.py -d new_killer_name
-$ python main.py -i perk survivor
-$ python main.py -i perk killer
+$ python main.py -i perk survivor new_survivor_name
+$ python main.py -i perk killer new_killer_name
 $ python main.py -i addon killer new_killer_name
 ```
 

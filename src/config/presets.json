@@ -7,36 +7,12 @@
 			"blue item: flashlight",
 			"green item: flashlight",
 			"addon: sapphire lens",
+			"blue addon: battery",
 			"blue item: commodious toolbox",
-			["blue addon: battery", 0.762],
-			["green addon: battery", 0.762],
-			["brown addon: battery", 0.762]
+			"green addon: battery",
+			"brown addon: battery"
 		],
-		"match_and_skip": [
-			"brown item: worn out tools",
-			["brown addon: power bulb", 0.79],
-			"brown offer: *",
-			"green offer: *",
-			"addon: abdominal dressing",
-			"addon: sponge"
-		]
-	},
-	"trapper": {
-		"match_and_grind": [
-			"red addon: bloody",
-			"red addon: stone",
-			"purple addon: stone",
-			"purple addon: tension",
-			"purple addon: sack",
-			"purple offer: ward",
-			["purple offer: oak", 0.758],
-			"offer: bloody party"
-		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"wraith": {
 		"match_and_grind": [
@@ -47,13 +23,9 @@
 			"red addon: coxcombed",
 			"offer: bloody party",
 			"purple offer: ward",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"hillbilly": {
 		"match_and_grind": [
@@ -63,13 +35,9 @@
 			"blue addon: thompsons",
 			"offer: bloody party",
 			"purple offer: ward",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"nurse": {
 		"match_and_grind": [
@@ -77,7 +45,7 @@
 			"addon: catatonic boys treasure",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		]
 	},
 	"shape": {
@@ -88,47 +56,35 @@
 			"offer: bloody party",
 			"purple offer: ward",
 			"purple offer: reagent",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"hag": {
 		"match_and_grind": [
 			"addon: rusty shackles",
-			["addon: scarred hand", 0.8],
+			"addon: scarred hand",
 			"addon: mint rag",
 			"addon: swamp orchid necklet",
 			"addon: cracked turtle egg",
 			"addon: dried cicada",
 			"offer: bloody party",
-			["purple offer: oak", 0.758],
+			"purple offer: oak",
 			"offer: ward"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"doctor": {
 		"match_and_grind": [
 			"purple addon: discipline",
-			["blue addon: discipline", 0.88],
+			"blue addon: discipline",
 			"red addon: queen",
 			"red addon: king",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"cannibal": {
 		"match_and_grind": [
@@ -137,13 +93,9 @@
 			"blue addon: begrimed",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"huntress": {
 		"match_and_grind": [
@@ -154,13 +106,9 @@
 			"blue addon: flower",
 			"offer: bloody party",
 			"purple offer: ward",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"nightmare": {
 		"match_and_grind": [
@@ -170,13 +118,9 @@
 			"purple addon: block",
 			"red addon: paint",
 			"purple offer: ward",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"pig": {
 		"match_and_grind": [
@@ -186,13 +130,9 @@
 			"purple offer: reagent",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		],
+		"match_and_skip": [],
 		"wildcard_exception": [
 			"brown offer: reagent",
 			"green offer: reagent"
@@ -206,13 +146,9 @@
 			"purple addon: gin bottle",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"spirit": {
 		"match_and_grind": [
@@ -220,13 +156,9 @@
 			"red addon: *",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"legion": {
 		"match_and_grind": [
@@ -235,13 +167,9 @@
 			"red addon: button",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"plague": {
 		"match_and_grind": [
@@ -250,13 +178,9 @@
 			"addon: devotee",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"ghost_face": {
 		"match_and_grind": [
@@ -265,14 +189,9 @@
 			"blue addon: wallet",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin",
-			"red addon: tape"
-		]
+		"match_and_skip": []
 	},
 	"demogorgon": {
 		"match_and_grind": [
@@ -282,13 +201,9 @@
 			"addon: glasses",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"oni": {
 		"match_and_grind": [
@@ -298,13 +213,9 @@
 			"addon: crutch",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"deathslinger": {
 		"match_and_grind": [
@@ -312,13 +223,9 @@
 			"addon: keys",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"executioner": {
 		"match_and_grind": [
@@ -327,13 +234,9 @@
 			"addon: goblet",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"blight": {
 		"match_and_grind": [
@@ -343,13 +246,9 @@
 			"addon: rat",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"twins": {
 		"match_and_grind": [
@@ -361,14 +260,9 @@
 			"addon: rattle",
 			"offer: bloody party",
 			"purple offer: ward",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin",
-			"addon: tiny fingernail"
-		]
+		"match_and_skip": []
 	},
 	"trickster": {
 		"match_and_grind": [
@@ -377,14 +271,10 @@
 			"addon: cut thru",
 			"addon: photocard",
 			"offer: bloody party",
-			["purple offer: oak", 0.758],
+			"purple offer: oak",
 			"offer: ward"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"nemesis": {
 		"match_and_grind": [
@@ -395,13 +285,9 @@
 			"addon: shattered",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"cenobite": {
 		"match_and_grind": [
@@ -410,14 +296,10 @@
 			"addon: lens",
 			"addon: tooth",
 			"offer: bloody party",
-			["purple offer: oak", 0.758],
+			"purple offer: oak",
 			"offer: ward"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"artist": {
 		"match_and_grind": [
@@ -427,13 +309,9 @@
 			"addon: bell",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"onryo": {
 		"match_and_grind": [
@@ -442,16 +320,12 @@
 			"addon: fingernails",
 			"addon: comb",
 			"addon: pinwheel",
-			["purple offer: oak", 0.758],
+			"purple offer: oak",
 			"purple offer: ward",
 			"offer: bloody party",
 			"offer: mori"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"dredge": {
 		"match_and_grind": [
@@ -462,13 +336,9 @@
 			"addon: skull",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"mastermind": {
 		"match_and_grind": [
@@ -477,13 +347,9 @@
 			"red addon: photo",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"knight": {
 		"match_and_grind": [
@@ -491,13 +357,9 @@
 			"addon: contract",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"skull_merchant": {
 		"match_and_grind": [
@@ -507,13 +369,9 @@
 			"addon: lighting",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"singularity": {
 		"match_and_grind": [
@@ -523,13 +381,9 @@
 			"addon: manifest",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"xenomorph": {
 		"match_and_grind": [
@@ -537,13 +391,9 @@
 			"red addon: *",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"good_guy": {
 		"match_and_grind": [
@@ -552,13 +402,9 @@
 			"red addon: *",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"unknown": {
 		"match_and_grind": [
@@ -567,13 +413,9 @@
 			"addon: box",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"lich": {
 		"match_and_grind": [
@@ -582,13 +424,9 @@
 			"red addon: *",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"dark_lord": {
 		"match_and_grind": [
@@ -602,13 +440,9 @@
 			"green addon: boots",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"houndmaster": {
 		"match_and_grind": [
@@ -618,13 +452,9 @@
 			"addon: gunpowder",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"ghoul": {
 		"match_and_grind": [
@@ -633,13 +463,9 @@
 			"addon: aogiri",
 			"offer: bloody party",
 			"purple offer: ward",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"animatronic": {
 		"match_and_grind": [
@@ -651,13 +477,9 @@
 			"addon: drawing",
 			"offer: bloody party",
 			"purple offer: ward",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
 	"krasue": {
 		"match_and_grind": [
@@ -665,13 +487,9 @@
 			"addon: elixir",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
   "first": {
 		"match_and_grind": [
@@ -680,26 +498,18 @@
 			"addon: spider",
 			"purple offer: ward",
 			"offer: bloody party",
-			["purple offer: oak", 0.758]
+			"purple offer: oak"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	},
   "slasher": {
 		"match_and_grind": [
 			"addon: badge",
 			"addon: goop",
-			["purple offer: oak", 0.758],
+			"purple offer: oak",
 			"purple offer: ward",
 			"offer: bloody party"
 		],
-		"match_and_skip": [
-			"brown offer: *",
-			"green offer: *",
-			"offer: cut coin"
-		]
+		"match_and_skip": []
 	}
 }

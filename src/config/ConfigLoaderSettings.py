@@ -57,6 +57,10 @@ class ConfigLoaderSettings(ConfigLoader):
           'type': 'boolean',
           'default': False
         },
+        'debug_matching': {
+          'type': 'boolean',
+          'default': False
+        },
         'screen_width': {
           'type': 'number',
           'default': 1920

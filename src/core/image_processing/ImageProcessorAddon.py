@@ -31,7 +31,7 @@ class ImageProcessorAddon(ImageProcessorBase):
 
 	@property
 	def resource_icon_width(self):
-		return ResolutionAdapter.get_width(77)
+		return ResolutionAdapter.get_width(68)
 
 	@property
 	def path_side_icon_template_base(self):
