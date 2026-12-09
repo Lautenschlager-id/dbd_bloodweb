@@ -2,7 +2,7 @@
 
 Choose which addons, items, offerings, or even perks you'd like to grind from a specific character in Dead By Daylight and the Bloodweb Grinder will automatically grind the bloodwebs for you.
 <br/><br/>
-**Currently only works on resolution `1920x1080` and when the game's window is positioned at the left-most side of the screen.**
+**The game's window must be positioned at the left-most side of the screen, and `screen_width` in `/src/config/settings.json` should match your screen width (default: `2560`).**
 <br/><br/>
 <br/>
 **Use at your own risk.**
